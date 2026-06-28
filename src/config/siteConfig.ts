@@ -1,79 +1,79 @@
 export const siteConfig = {
-  brandMark: 'A & B',
-  coupleNames: 'Anna & Balazs',
-  weddingDate: '14 September 2026',
-  heroTitle: 'We are getting married',
+  brandMark: 'R & M',
+  coupleNames: 'Rebeka & Matyi',
+  weddingDate: '2026. augusztus 8.',
+  heroTitle: 'Házasságot kötünk',
   introText:
-    'Join us for a relaxed celebration with the people we love most. This site gathers the schedule, travel notes, accommodation details, and dinner menu in one place.',
-  footerText: 'With love, Anna & Balazs',
+    'Csatlakozzon hozzánk egy nyugodt ünneplésre a legkedvesebb embereinkkel. Ez az oldal összegyűjti a programot, utazási információkat, szálláslehetőségeket és a vacsora menüt egy helyen.',
+  footerText: 'Szeretettel, Rebeka & Matyi',
   navigation: [
-    { label: 'Home', path: '/' },
+    { label: 'Főoldal', path: '/' },
     { label: 'Program', path: '/program' },
-    { label: 'Accommodation', path: '/accommodation' },
-    { label: 'Menu', path: '/menu' },
+    { label: 'Szállás', path: '/accommodation' },
+    { label: 'Menü', path: '/menu' },
   ],
   homeHighlights: [
     {
-      title: 'Ceremony and dinner',
-      text: 'The ceremony, reception, and dinner are planned at the same venue so the day stays simple for everyone.',
+      title: 'Ceremónia és vacsora',
+      text: 'A ceremónia, a fogadás és a vacsora ugyanazon a helyszínen kerül megrendezésre, így a nap mindenki számára egyszerű marad.',
     },
     {
-      title: 'Everything in one place',
-      text: 'Use the pages below to check the timeline, find your accommodation, open maps, and download room assignments.',
+      title: 'Minden egy helyen',
+      text: 'Használja az alábbi oldalakat az ütemterv ellenőrzéséhez, a szállás megtalálásához, a térképek megnyitásához és a szobabeosztások letöltéséhez.',
     },
     {
-      title: 'Static and easy to update',
-      text: 'All visible text is configured in one file, so details can be changed without touching page components.',
+      title: 'Statikus és könnyen frissíthető',
+      text: 'Az összes látható szöveg egy fájlban van konfigurálva, így a részletek módosíthatók az oldal komponenseinek érintése nélkül.',
     },
   ],
   program: {
-    title: 'Wedding program',
+    title: 'Esküvői program',
     intro:
-      'A calm timeline for the day. Exact times can be adjusted later in the config file.',
+      'A nap nyugodt ütemterve. A pontos időpontok később a konfigurációs fájlban módosíthatók.',
     timeline: [
       {
         time: '15:00',
-        title: 'Guest arrival',
-        location: 'Garden entrance',
+        title: 'Vendég érkezés',
+        location: 'Kert bejárat',
         description:
-          'Welcome drinks and a little time to settle in before the ceremony begins.',
+          'Vendégek érkezése, üdvözlő italok, rövid ismerkedés a helyszínnel. A vendégeknek lehetőségük lesz a helyszínt felfedezni, és kényelmesen elhelyezkedni a ceremónia előtt.',
       },
       {
         time: '16:00',
-        title: 'Ceremony',
-        location: 'Outdoor ceremony space',
+        title: 'Ceremónia',
+        location: 'Kültéri ceremónia helyszín',
         description:
-          'The main ceremony with close family and friends gathered together.',
+          'A fő ceremónia, ahol a közeli család és barátok gyűlnek össze.',
       },
       {
         time: '17:00',
-        title: 'Photos and reception',
-        location: 'Terrace',
+        title: 'Fotózás és fogadás',
+        location: 'Terasz',
         description:
-          'Group photos, congratulations, and light refreshments before dinner.',
+          'Csoportképek, gratulációk és könnyű frissítők vacsora előtt.',
       },
       {
         time: '19:00',
-        title: 'Dinner',
-        location: 'Main hall',
+        title: 'Vacsora',
+        location: 'Főterem',
         description:
-          'A shared dinner with one fixed guest menu served for everyone.',
+          'Közös vacsora egy fix vendégmenüvel mindenki számára.',
       },
       {
         time: '21:00',
-        title: 'Party',
-        location: 'Main hall',
+        title: 'Buli',
+        location: 'Főterem',
         description:
-          'Music, dancing, and late evening snacks until the celebration winds down.',
+          'Zene, tánc és késő esti harapnivalók, amíg a mulatság véget nem ér.',
       },
     ],
   },
   accommodation: {
-    title: 'Accommodation',
+    title: 'Szállás',
     intro:
-      'Suggested places to stay near the venue. Each option includes a map link and practical navigation notes.',
+      'Javasolt szálláshelyek a helyszín közelében. Minden lehetőség tartalmaz térképes linket és gyakorlati navigációs megjegyzéseket.',
     roomAssignmentsDownload: {
-      label: 'Download room assignments',
+      label: 'Szobabeosztás letöltése',
       fileName: 'room-assignments.txt',
       href: './downloads/room-assignments.txt',
     },
@@ -81,53 +81,53 @@ export const siteConfig = {
       {
         name: 'Lakeside Guest House',
         address: 'Example Lake Road 12, Wedding Town',
-        travelTime: '5 minutes by car from the venue',
+        travelTime: '5 perc autóval a helyszíntől',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Example+Lake+Road+12+Wedding+Town',
         navigation:
-          'Best for guests who prefer the closest option. Parking is available in front of the guest house.',
-        notes: 'Breakfast included. Check-in starts from 14:00.',
+          'Leginkább azoknak ajánlott, akik a legközelebbi lehetőséget preferálják. Parkolás a vendégház előtt lehetséges.',
+        notes: 'Reggeli benne van. Bejelentkezés 14:00-tól.',
       },
       {
         name: 'Old Town Hotel',
         address: 'Main Square 4, Wedding Town',
-        travelTime: '12 minutes by car from the venue',
+        travelTime: '12 perc autóval a helyszíntől',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Main+Square+4+Wedding+Town',
         navigation:
-          'Recommended for guests arriving by public transport. Taxi pickup is easiest from the main square.',
-        notes: 'Central location with restaurants and cafes nearby.',
+          'Ajánlott azoknak, akik tömegközlekedéssel érkeznek. A taxi felvétel a főtérről a legegyszerűbb.',
+        notes: 'Központi elhelyezkedés éttermekkel és kávézókkal a közelben.',
       },
       {
         name: 'Garden Apartments',
         address: 'Rose Street 8, Wedding Town',
-        travelTime: '8 minutes by car from the venue',
+        travelTime: '8 perc autóval a helyszíntől',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Rose+Street+8+Wedding+Town',
         navigation:
-          'A good option for families or small groups. Use the courtyard entrance after 20:00.',
-        notes: 'Apartments include small kitchens and shared parking.',
+          'Ajánlott családoknak vagy kis csoportoknak. Használja a belső udvari bejáratot 20:00 után.',
+        notes: 'Az apartmanok kis konyhával és közös parkolóval rendelkeznek.',
       },
     ],
   },
   menu: {
-    title: 'Dinner menu',
+    title: 'Vacsora menü',
     intro:
-      'The wedding dinner has one fixed guest menu. Please let the couple know about allergies separately.',
-    optionName: 'Celebration menu',
+      'A vacsora egy fix vendégmenüvel rendelkezik. Kérjük, jelezze az ifjú párnak az esetleges allergiákat külön.',
+    optionName: 'Ünnepi menü',
     courses: [
       {
-        course: 'Starter',
-        items: ['Seasonal cream soup with herb croutons'],
+        course: 'Előétel',
+        items: ['Szezonális krémleves gyógynövényes krutonnal'],
       },
       {
-        course: 'Main course',
-        items: ['Roasted chicken breast with garden vegetables and potato gratin'],
+        course: 'Főétel',
+        items: ['Sült csirkemell kertész zöldségekkel és burgonya gratinnal'],
       },
       {
-        course: 'Dessert',
-        items: ['Wedding cake and fruit plate'],
+        course: 'Desszert',
+        items: ['Esküvői torta és gyümölcstál'],
       },
       {
-        course: 'Drinks',
-        items: ['Still and sparkling water', 'House wine', 'Coffee and tea'],
+        course: 'Italok',
+        items: ['Szénsavmentes és szénsavas víz', 'Ház bora', 'Kávé és tea'],
       },
     ],
   },

@@ -9,14 +9,14 @@ import { siteConfig } from '../config/siteConfig'
     <h1>{{ siteConfig.heroTitle }}</h1>
     <p class="lead">{{ siteConfig.introText }}</p>
 
-    <div class="hero-actions" aria-label="Wedding information pages">
-      <RouterLink class="button primary" to="/program">View program</RouterLink>
-      <RouterLink class="button" to="/accommodation">Accommodation</RouterLink>
-      <RouterLink class="button" to="/menu">Food menu</RouterLink>
+    <div class="hero-actions" aria-label="Esküvői információs oldalak">
+      <RouterLink class="button primary" to="/program">Program</RouterLink>
+      <RouterLink class="button" to="/accommodation">Szállás</RouterLink>
+      <RouterLink class="button" to="/menu">Menü</RouterLink>
     </div>
   </section>
 
-  <section class="card-grid" aria-label="Wedding information highlights">
+  <section class="card-grid" aria-label="Esküvői információs kiemelések">
     <article
       v-for="highlight in siteConfig.homeHighlights"
       :key="highlight.title"
