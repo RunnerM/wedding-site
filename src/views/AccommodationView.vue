@@ -4,7 +4,6 @@ import { siteConfig } from '../config/siteConfig'
 
 <template>
   <section class="page-heading">
-    <p class="eyebrow">Stay nearby</p>
     <h1>{{ siteConfig.accommodation.title }}</h1>
     <p class="lead">{{ siteConfig.accommodation.intro }}</p>
     <a
