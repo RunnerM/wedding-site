@@ -1,43 +1,51 @@
 <script setup lang="ts">
+import AccommodationCard from '../components/content/AccommodationCard.vue'
+import PageHeading from '../components/content/PageHeading.vue'
+import AppButton from '../components/ui/AppButton.vue'
 import { siteConfig } from '../config/siteConfig'
 </script>
 
 <template>
-  <section class="page-heading">
-    <h1>{{ siteConfig.accommodation.title }}</h1>
-    <p class="lead">{{ siteConfig.accommodation.intro }}</p>
-    <a
-      class="button primary"
-      :href="siteConfig.accommodation.roomAssignmentsDownload.href"
-      :download="siteConfig.accommodation.roomAssignmentsDownload.fileName"
-    >
-      {{ siteConfig.accommodation.roomAssignmentsDownload.label }}
-    </a>
-  </section>
+  <PageHeading
+    :title="siteConfig.accommodation.title"
+    :intro="siteConfig.accommodation.intro"
+  >
+    <div class="page-heading__action">
+      <AppButton
+        variant="primary"
+        :href="siteConfig.accommodation.roomAssignmentsDownload.href"
+        :download="siteConfig.accommodation.roomAssignmentsDownload.fileName"
+      >
+        {{ siteConfig.accommodation.roomAssignmentsDownload.label }}
+      </AppButton>
+    </div>
+  </PageHeading>
 
   <section class="accommodation-list" aria-label="Accommodation options">
-    <article
+    <AccommodationCard
       v-for="option in siteConfig.accommodation.options"
       :key="option.name"
-      class="accommodation-card"
-    >
-      <div>
-        <p class="location">{{ option.travelTime }}</p>
-        <h2>{{ option.name }}</h2>
-        <p class="address">{{ option.address }}</p>
-      </div>
-
-      <p>{{ option.navigation }}</p>
-      <p>{{ option.notes }}</p>
-
-      <a
-        class="text-link"
-        :href="option.mapsUrl"
-        target="_blank"
-        rel="noreferrer"
-      >
-        Open in Google Maps
-      </a>
-    </article>
+      :name="option.name"
+      :travel-time="option.travelTime"
+      :address="option.address"
+      :navigation="option.navigation"
+      :notes="option.notes"
+      :maps-url="option.mapsUrl"
+    />
   </section>
 </template>
+
+<style scoped>
+.accommodation-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0 auto;
+}
+
+@media (max-width: 820px) {
+  .accommodation-list {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

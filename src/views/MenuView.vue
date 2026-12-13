@@ -1,24 +1,33 @@
 <script setup lang="ts">
+import MenuCourse from '../components/content/MenuCourse.vue'
+import PageHeading from '../components/content/PageHeading.vue'
+import AppCard from '../components/ui/AppCard.vue'
 import { siteConfig } from '../config/siteConfig'
 </script>
 
 <template>
-  <section class="page-heading">
-    <p class="eyebrow">{{ siteConfig.menu.optionName }}</p>
-    <h1>{{ siteConfig.menu.title }}</h1>
-    <p class="lead">{{ siteConfig.menu.intro }}</p>
-  </section>
+  <PageHeading
+    :eyebrow="siteConfig.menu.optionName"
+    :title="siteConfig.menu.title"
+    :intro="siteConfig.menu.intro"
+  />
 
-  <section class="menu-card" aria-label="Wedding dinner menu">
-    <article
+  <AppCard tag="section" class="menu-card" aria-label="Wedding dinner menu">
+    <MenuCourse
       v-for="course in siteConfig.menu.courses"
       :key="course.course"
-      class="menu-course"
-    >
-      <h2>{{ course.course }}</h2>
-      <ul>
-        <li v-for="item in course.items" :key="item">{{ item }}</li>
-      </ul>
-    </article>
-  </section>
+      :course="course.course"
+      :items="course.items"
+    />
+  </AppCard>
 </template>
+
+<style scoped>
+.menu-card {
+  display: grid;
+  max-width: 780px;
+  gap: 0;
+  margin: 0 auto;
+  overflow: hidden;
+}
+</style>

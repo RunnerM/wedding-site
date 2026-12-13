@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
-import RSVPAllergyFields from './RSVPAllergyFields.vue'
+import RSVPPersonFields from '../components/rsvp/RSVPPersonFields.vue'
+import AppButton from '../components/ui/AppButton.vue'
+import AppCard from '../components/ui/AppCard.vue'
+import AppRadioGroup from '../components/ui/AppRadioGroup.vue'
+import AppTextarea from '../components/ui/AppTextarea.vue'
+import PageHeading from '../components/content/PageHeading.vue'
 
 type Attendance = 'attending' | 'not-attending' | ''
 
@@ -24,6 +29,11 @@ const guestOtherAllergy = ref('')
 const note = ref('')
 const submitted = ref(false)
 let nextExtraPersonId = 0
+
+const attendanceOptions = [
+  { value: 'attending', label: 'Igen, részt veszek' },
+  { value: 'not-attending', label: 'Nem tudok részt venni' },
+] as const
 
 const errors = reactive({
   attendance: '',
@@ -102,162 +112,98 @@ function editResponse() {
 </script>
 
 <template>
-  <section class="page-heading rsvp-page-heading">
-    <p class="eyebrow">RSVP</p>
-    <h1>Válasz az esküvői meghívóra</h1>
-    <p class="lead">
-      Kérjük, jelezze részvételi szándékát, és ossza meg velünk a szükséges
-      részleteket.
-    </p>
+  <PageHeading
+    class="rsvp-page-heading"
+    eyebrow="RSVP"
+    title="Válasz az esküvői meghívóra"
+    intro="Kérjük, jelezze részvételi szándékát, és ossza meg velünk a szükséges részleteket."
+  >
     <p v-if="props.inviteCode" class="rsvp-invite-code">
       Meghívó azonosító: {{ props.inviteCode }}
     </p>
-  </section>
+  </PageHeading>
 
-  <section v-if="!submitted" class="rsvp-card">
+  <AppCard v-if="!submitted" class="rsvp-card">
     <form class="rsvp-form" novalidate @submit.prevent="handleSubmit">
-      <fieldset class="rsvp-fieldset">
-        <legend>Részt vesz az esküvőn?</legend>
-        <div class="rsvp-choice-grid">
-          <label class="rsvp-choice">
-            <input
-              v-model="attendance"
-              type="radio"
-              name="attendance"
-              value="attending"
-              required
-            />
-            <span>Igen, részt veszek</span>
-          </label>
-          <label class="rsvp-choice">
-            <input
-              v-model="attendance"
-              type="radio"
-              name="attendance"
-              value="not-attending"
-              required
-            />
-            <span>Nem tudok részt venni</span>
-          </label>
+      <AppRadioGroup
+        v-model="attendance"
+        legend="Részt vesz az esküvőn?"
+        name="attendance"
+        :options="attendanceOptions"
+        :error="errors.attendance"
+        required
+      />
+
+      <RSVPPersonFields
+        id-prefix="guest"
+        name-label="Név"
+        person-label="Első vendég"
+        :name="guestName"
+        :name-error="errors.guestName"
+        :selected-allergies="guestAllergies"
+        :other-allergy="guestOtherAllergy"
+        :show-allergy="isAttending"
+        @update:name="guestName = $event"
+        @update:selected-allergies="guestAllergies = $event"
+        @update:other-allergy="guestOtherAllergy = $event"
+      />
+
+      <section v-if="isAttending && allowExtraPeople" class="rsvp-extra-section">
+        <div class="rsvp-section-heading">
+          <h2>További vendégek</h2>
+          <p>Adja hozzá azokat a személyeket, akik Önnel együtt érkeznek.</p>
         </div>
-        <p v-if="errors.attendance" class="rsvp-error" role="alert">
-          {{ errors.attendance }}
-        </p>
-      </fieldset>
 
-      <div class="rsvp-field">
-        <label class="rsvp-label" for="guest-name">Név</label>
-        <input
-          id="guest-name"
-          v-model="guestName"
-          class="rsvp-input"
-          type="text"
-          autocomplete="name"
-          required
-          :aria-invalid="Boolean(errors.guestName)"
-          :aria-describedby="errors.guestName ? 'guest-name-error' : undefined"
-        />
-        <p v-if="errors.guestName" id="guest-name-error" class="rsvp-error" role="alert">
-          {{ errors.guestName }}
-        </p>
-      </div>
+        <div
+          v-for="person in extraPeople"
+          :key="person.id"
+          class="rsvp-extra-person"
+        >
+          <RSVPPersonFields
+            :id-prefix="`extra-person-${person.id}`"
+            name-label="Vendég neve"
+            :person-label="person.name.trim() || 'További vendég'"
+            :name="person.name"
+            :name-error="errors.extraPeople[person.id]"
+            :selected-allergies="person.selectedAllergies"
+            :other-allergy="person.otherAllergy"
+            @update:name="person.name = $event"
+            @update:selected-allergies="person.selectedAllergies = $event"
+            @update:other-allergy="person.otherAllergy = $event"
+          />
 
-      <template v-if="isAttending">
-        <RSVPAllergyFields
-          person-label="Első vendég"
-          id-prefix="guest"
-          :selected-allergies="guestAllergies"
-          :other-allergy="guestOtherAllergy"
-          @update:selected-allergies="guestAllergies = $event"
-          @update:other-allergy="guestOtherAllergy = $event"
-        />
-
-        <section v-if="allowExtraPeople" class="rsvp-extra-section">
-          <div class="rsvp-section-heading">
-            <h2>További vendégek</h2>
-            <p>Adja hozzá azokat a személyeket, akik Önnel együtt érkeznek.</p>
-          </div>
-
-          <div
-            v-for="person in extraPeople"
-            :key="person.id"
-            class="rsvp-extra-person"
+          <AppButton
+            class="rsvp-remove-button"
+            variant="secondary"
+            @click="removeExtraPerson(person.id)"
           >
-            <div class="rsvp-field">
-              <label class="rsvp-label" :for="`extra-person-${person.id}`">
-                Vendég neve
-              </label>
-              <input
-                :id="`extra-person-${person.id}`"
-                v-model="person.name"
-                class="rsvp-input"
-                type="text"
-                autocomplete="name"
-                required
-                :aria-invalid="Boolean(errors.extraPeople[person.id])"
-                :aria-describedby="
-                  errors.extraPeople[person.id]
-                    ? `extra-person-error-${person.id}`
-                    : undefined
-                "
-              />
-              <p
-                v-if="errors.extraPeople[person.id]"
-                :id="`extra-person-error-${person.id}`"
-                class="rsvp-error"
-                role="alert"
-              >
-                {{ errors.extraPeople[person.id] }}
-              </p>
-            </div>
-            <button
-              class="button rsvp-remove-button"
-              type="button"
-              @click="removeExtraPerson(person.id)"
-            >
-              Eltávolítás
-            </button>
+            Eltávolítás
+          </AppButton>
+        </div>
 
-            <RSVPAllergyFields
-              class="rsvp-extra-person-allergies"
-              :person-label="person.name.trim() || 'További vendég'"
-              :id-prefix="`extra-person-${person.id}`"
-              :selected-allergies="person.selectedAllergies"
-              :other-allergy="person.otherAllergy"
-              @update:selected-allergies="person.selectedAllergies = $event"
-              @update:other-allergy="person.otherAllergy = $event"
-            />
-          </div>
+        <AppButton
+          class="rsvp-add-button"
+          variant="secondary"
+          @click="addExtraPerson"
+        >
+          További vendég hozzáadása
+        </AppButton>
+      </section>
 
-          <button
-            class="button rsvp-add-button"
-            type="button"
-            @click="addExtraPerson"
-          >
-            További vendég hozzáadása
-          </button>
-        </section>
+      <AppTextarea
+        id="rsvp-note"
+        v-model="note"
+        label="Üzenet"
+        placeholder="Egyéb megjegyzés vagy különleges kérés"
+      />
 
-      </template>
-
-      <div class="rsvp-field">
-        <label class="rsvp-label" for="rsvp-note">Üzenet</label>
-        <textarea
-          id="rsvp-note"
-          v-model="note"
-          class="rsvp-input rsvp-textarea"
-          rows="4"
-          placeholder="Egyéb megjegyzés vagy különleges kérés"
-        ></textarea>
-      </div>
-
-      <button class="button primary rsvp-submit" type="submit">
+      <AppButton class="rsvp-submit" variant="primary" type="submit">
         Válasz elküldése
-      </button>
+      </AppButton>
     </form>
-  </section>
+  </AppCard>
 
-  <section
+  <AppCard
     v-else
     class="rsvp-card rsvp-confirmation"
     role="status"
@@ -269,8 +215,111 @@ function editResponse() {
       Ez a jelenlegi verzió még nem küld adatot szerverre. A részleteket most
       még módosíthatja.
     </p>
-    <button class="button" type="button" @click="editResponse">
-      Válasz szerkesztése
-    </button>
-  </section>
+    <AppButton @click="editResponse">Válasz szerkesztése</AppButton>
+  </AppCard>
 </template>
+
+<style scoped>
+.rsvp-page-heading {
+  margin-bottom: 32px;
+}
+
+.rsvp-invite-code {
+  margin: 18px 0 0;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.rsvp-card {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.rsvp-form {
+  display: grid;
+  gap: 28px;
+}
+
+.rsvp-extra-section {
+  display: grid;
+  gap: 18px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.rsvp-section-heading h2 {
+  margin: 0 0 6px;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.rsvp-section-heading p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.rsvp-extra-person {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.rsvp-remove-button,
+.rsvp-add-button {
+  min-height: 46px;
+}
+
+.rsvp-submit {
+  width: fit-content;
+}
+
+.rsvp-confirmation {
+  text-align: center;
+}
+
+.rsvp-confirmation .eyebrow {
+  margin: 0 0 10px;
+  color: var(--color-primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.rsvp-confirmation h2 {
+  margin: 0 0 14px;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.rsvp-confirmation p {
+  color: var(--color-text-muted);
+}
+
+.rsvp-confirmation :deep(.app-button) {
+  margin-top: 16px;
+}
+
+@media (max-width: 520px) {
+  .rsvp-card {
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .rsvp-extra-person {
+    grid-template-columns: 1fr;
+  }
+
+  .rsvp-remove-button,
+  .rsvp-submit {
+    width: 100%;
+  }
+}
+</style>
