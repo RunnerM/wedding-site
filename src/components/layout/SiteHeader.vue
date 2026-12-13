@@ -19,7 +19,7 @@ function closeMobileMenu() {
   <header class="site-header">
     <div class="header-row">
       <RouterLink class="brand" to="/" @click="closeMobileMenu">
-        <span class="brand-mark">{{ siteConfig.brandMark }}</span>
+        <img class="brand-mark" src="/logo.svg" alt="" />
         <span>
           <span class="brand-title">{{ siteConfig.coupleNames }}</span>
           <span class="brand-date">{{ siteConfig.weddingDate }}</span>
@@ -89,16 +89,12 @@ function closeMobileMenu() {
 }
 
 .brand-mark {
-  display: grid;
+  display: block;
   width: 48px;
   height: 48px;
-  place-items: center;
+  object-fit: contain;
   border-radius: 50%;
   background: var(--gradient-primary);
-  color: var(--color-on-primary);
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  letter-spacing: 0.06em;
   box-shadow: var(--shadow-brand);
 }
 
