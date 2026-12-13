@@ -39,17 +39,12 @@ import { siteConfig } from '../config/siteConfig'
   border-radius: 42px;
   background:
     linear-gradient(var(--color-hero-surface), var(--color-hero-surface-end)),
-    var(--leaf-pattern),
     radial-gradient(circle at top right, var(--color-hero-accent), transparent 26rem);
   background-position:
     center,
-    calc(100% + 60px) -70px,
     top right;
   background-repeat: no-repeat;
-  background-size:
-    auto,
-    390px 390px,
-    auto;
+  background-size: auto;
   box-shadow: var(--shadow-soft);
 }
 

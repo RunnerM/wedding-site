@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
+import PageBackground from './components/layout/PageBackground.vue'
 import SiteFooter from './components/layout/SiteFooter.vue'
 import SiteHeader from './components/layout/SiteHeader.vue'
 </script>
 
 <template>
+  <PageBackground />
+
   <div class="site-shell">
     <SiteHeader />
 
