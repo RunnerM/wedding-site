@@ -1,11 +1,11 @@
 export const siteConfig = {
-  brandMark: 'R & M',
-  coupleNames: 'Rebeka & Matyi',
-  weddingDate: '2026. augusztus 8.',
+  brandMark: 'A & M',
+  coupleNames: 'Anett & Marci',
+  weddingDate: '2027. május 8.',
   heroTitle: 'Házasságot kötünk',
   introText:
     'Csatlakozzon hozzánk egy nyugodt ünneplésre a legkedvesebb embereinkkel. Ez az oldal összegyűjti a programot, utazási információkat, szálláslehetőségeket és a vacsora menüt egy helyen.',
-  footerText: 'Szeretettel, Rebeka & Matyi',
+  footerText: 'Szeretettel, Anett & Marci',
   navigation: [
     { label: 'Főoldal', path: '/' },
     { label: 'Program', path: '/program' },
@@ -79,7 +79,7 @@ export const siteConfig = {
     },
     options: [
       {
-        name: 'Lakeside Guest House',
+        name: 'Megyer Pajta',
         address: 'Example Lake Road 12, Wedding Town',
         travelTime: '5 perc autóval a helyszíntől',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Example+Lake+Road+12+Wedding+Town',
@@ -95,15 +95,6 @@ export const siteConfig = {
         navigation:
           'Ajánlott azoknak, akik tömegközlekedéssel érkeznek. A taxi felvétel a főtérről a legegyszerűbb.',
         notes: 'Központi elhelyezkedés éttermekkel és kávézókkal a közelben.',
-      },
-      {
-        name: 'Garden Apartments',
-        address: 'Rose Street 8, Wedding Town',
-        travelTime: '8 perc autóval a helyszíntől',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Rose+Street+8+Wedding+Town',
-        navigation:
-          'Ajánlott családoknak vagy kis csoportoknak. Használja a belső udvari bejáratot 20:00 után.',
-        notes: 'Az apartmanok kis konyhával és közös parkolóval rendelkeznek.',
       },
     ],
   },
