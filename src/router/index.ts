@@ -3,6 +3,7 @@ import AccommodationView from '../views/AccommodationView.vue'
 import HomeView from '../views/HomeView.vue'
 import MenuView from '../views/MenuView.vue'
 import ProgramView from '../views/ProgramView.vue'
+import RSVPView from '../views/RSVPView.vue'
 
 const router = createRouter({
   history: createWebHashHistory(),
@@ -26,6 +27,12 @@ const router = createRouter({
       path: '/menu',
       name: 'menu',
       component: MenuView,
+    },
+    {
+      path: '/rsvp/:inviteCode?',
+      name: 'rsvp',
+      component: RSVPView,
+      props: true,
     },
   ],
 })
