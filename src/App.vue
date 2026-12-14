@@ -24,6 +24,8 @@ import SiteHeader from './components/layout/SiteHeader.vue'
   position: relative;
   z-index: 1;
   grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
   width: min(1120px, calc(100% - 32px));
   min-height: 100vh;
   margin: 0 auto;
@@ -31,6 +33,7 @@ import SiteHeader from './components/layout/SiteHeader.vue'
 }
 
 main {
+  flex: 1;
   padding: 72px 0 48px;
 }
 

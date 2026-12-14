@@ -18,5 +18,6 @@ import { siteConfig } from '../../config/siteConfig'
   color: var(--color-primary);
   font-family: var(--font-heading);
   font-size: 1.15rem;
+  margin-bottom: 0.5rem;
 }
 </style>
