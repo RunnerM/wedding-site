@@ -8,9 +8,9 @@
 
 <style scoped>
 .page-background {
-  position: absolute;
-  inset: 0;
+  position: relative;
   z-index: 0;
+  grid-area: 1 / 1;
   display: grid;
   grid-template-rows: auto 1fr auto;
   pointer-events: none;
@@ -26,22 +26,23 @@
 }
 
 .page-background__top {
-  aspect-ratio: 216.01323 / 200;
-  background-image: url('/background.svg#svgView(viewBox(0,0,216.01323,200))');
+  aspect-ratio: 210.84196 / 131.00456;
+  background-image: url('/top.svg');
   background-position: top center;
   background-repeat: no-repeat;
 }
 
 .page-background__middle {
   min-height: 0;
-  background-image: url('/background.svg#svgView(viewBox(0,200,216.01323,40))');
+  background-image: url('/middle.svg');
   background-position: top center;
   background-repeat: repeat-y;
+  background-size: calc(100% + 2px) auto;
 }
 
 .page-background__bottom {
-  aspect-ratio: 216.01323 / 60;
-  background-image: url('/background.svg#svgView(viewBox(0,240,216.01323,60))');
+  aspect-ratio: 210.84196 / 52.082027;
+  background-image: url('/bottom.svg');
   background-position: bottom center;
   background-repeat: no-repeat;
 }

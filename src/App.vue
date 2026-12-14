@@ -21,6 +21,9 @@ import SiteHeader from './components/layout/SiteHeader.vue'
 
 <style scoped>
 .site-shell {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
   width: min(1120px, calc(100% - 32px));
   min-height: 100vh;
   margin: 0 auto;
