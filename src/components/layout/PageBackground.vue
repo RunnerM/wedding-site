@@ -14,7 +14,7 @@
   display: grid;
   grid-template-rows: auto 1fr auto;
   pointer-events: none;
-  opacity: 0.46;
+  opacity: 0.80;
 }
 
 .page-background__top,
