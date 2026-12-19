@@ -1,11 +1,28 @@
 @WeddingApi_HostAddress = http://localhost:5239
+@GuestGroupId = da82f1bd-d30d-46bb-a10b-41a1586bcc6e
 
+### OpenAPI document
 GET {{WeddingApi_HostAddress}}/openapi/v1.json
 Accept: application/json
 
 ###
 
-GET {{WeddingApi_HostAddress}}/weatherforecast/
+### Get all guest groups
+GET {{WeddingApi_HostAddress}}/api/guest-groups
 Accept: application/json
 
 ###
+
+### Get guest group by ID
+GET {{WeddingApi_HostAddress}}/api/guest-groups/{{GuestGroupId}}
+Accept: application/json
+
+###
+
+### Create guest group
+POST {{WeddingApi_HostAddress}}/api/guest-groups
+Content-Type: application/json
+
+{
+  "name": "Smith family"
+}
