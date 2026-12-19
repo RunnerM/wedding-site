@@ -26,3 +26,27 @@ Content-Type: application/json
 {
   "name": "Smith family"
 }
+
+###
+
+### Update guest group and guests
+PUT {{WeddingApi_HostAddress}}/api/guest-groups/{{GuestGroupId}}
+Content-Type: application/json
+
+{
+  "name": "Smith family",
+  "guests": [
+    {
+      "name": "Jane Smith",
+      "email": "jane@example.com",
+      "isAttending": true,
+      "dietaryRestrictions": "Vegetarian"
+    },
+    {
+      "name": "John Smith",
+      "email": "john@example.com",
+      "isAttending": false,
+      "dietaryRestrictions": null
+    }
+  ]
+}

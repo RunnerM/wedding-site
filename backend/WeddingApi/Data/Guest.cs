@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 public class Guest
 {
     public Guid Id { get; set; }
@@ -8,5 +10,6 @@ public class Guest
     public string? DietaryRestrictions { get; set; }
 
     public Guid? GuestGroupId { get; set; }
+    [JsonIgnore]
     public GuestGroup? GuestGroup { get; set; } = null!;
 }
