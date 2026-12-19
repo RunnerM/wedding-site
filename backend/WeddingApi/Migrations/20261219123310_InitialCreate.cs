@@ -1,3 +1,4 @@
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
@@ -5,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace WeddingApi.Migrations;
 
 /// <inheritdoc />
-public partial class _20261219120248_InitialCreate : Migration
+public partial class _20261219123310_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -14,8 +15,7 @@ public partial class _20261219120248_InitialCreate : Migration
             name: "GuestGroups",
             columns: table => new
             {
-                Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("SqlServer:Identity", "1, 1"),
+                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 Name = table.Column<string>(type: "nvarchar(max)", nullable: false)
             },
             constraints: table =>
@@ -27,13 +27,12 @@ public partial class _20261219120248_InitialCreate : Migration
             name: "Guests",
             columns: table => new
             {
-                Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("SqlServer:Identity", "1, 1"),
+                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
                 IsAttending = table.Column<bool>(type: "bit", nullable: false),
                 DietaryRestrictions = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                GuestGroupId = table.Column<int>(type: "int", nullable: true)
+                GuestGroupId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
             },
             constraints: table =>
             {
